@@ -168,6 +168,18 @@ class TestResponsesUtils:
         assert formatted_item["role"] == "assistant"
         assert formatted_item["content"] == "dongyi"
 
+        output_item = ResponseOutputMessage(
+            id="msg_empty",
+            content=[],
+            role="assistant",
+            status="completed",
+            type="message",
+        )
+
+        formatted_item = _construct_single_message_from_response_item(output_item)
+        assert formatted_item["role"] == "assistant"
+        assert formatted_item["content"] == ""
+
 
 class TestReasoningItemContentPriority:
     """Tests that content is prioritized over summary for reasoning items."""

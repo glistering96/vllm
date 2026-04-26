@@ -211,6 +211,11 @@ def _construct_single_message_from_response_item(
             "reasoning": reasoning,
         }
     elif isinstance(item, ResponseOutputMessage):
+        if not item.content:
+            return {
+                "role": "assistant",
+                "content": "",
+            }
         return {
             "role": "assistant",
             "content": item.content[0].text,
